@@ -1,0 +1,17 @@
+
+spring:
+  datasource:
+    note:
+      url: jdbc:postgresql://localhost:5432/mynote_db
+      username: ${POSTGRES_USER}
+      password: ${POSTGRES_PASSWORD}
+      hikari:
+        maximum-pool-size: 10
+        minimum-idle: 2
+        connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: update #hibernate incearca sa actualizeze schema bazei de date la pornirea aplicatiei
+    show-sql: true #hibernate va afisa in consola interogarile SQL generate
+    open-in-view: false #hibernate nu va mentine conexiunea deschisa dupa ce tranzactia s-a incheiat, prevenind astfel potentiale probleme de performanta si blocaje
