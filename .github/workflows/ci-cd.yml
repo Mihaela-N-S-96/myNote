@@ -18,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      project-version: ${{ steps.project-version.outputs.value }}
     services:
       postgres:
         image: postgres:17
@@ -48,6 +50,17 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+
+      - name: Read project version
+        id: project-version
+        shell: bash
+        run: |
+          version="$(./gradlew --no-daemon -q properties | sed -n 's/^version: //p')"
+          if [[ -z "$version" ]]; then
+            echo "Could not read project version from Gradle." >&2
+            exit 1
+          fi
+          echo "value=$version" >> "$GITHUB_OUTPUT"
 
       - name: Run tests
         run: ./gradlew --no-daemon test
@@ -88,6 +101,7 @@ jobs:
             type=ref,event=branch
             type=ref,event=tag
             type=sha,prefix=sha-
+            type=raw,value=${{ needs.test.outputs.project-version }}
             type=raw,value=latest,enable={{is_default_branch}}
 
       - name: Build and publish image
