@@ -5,26 +5,26 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
+import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.Instant;
 import java.util.UUID;
 
+@Setter
 @Getter
 @Entity
-@Table(
-        name = "notes",
-        indexes = @Index(name = "idx_notes_created_at", columnList = "created_at")
-)
+@Table( name = "notes",
+        indexes = @Index(name = "idx_notes_created_at", columnList = "created_at"))
 public class Note {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @NotBlank
-    @Size(max = 200)
-    @Column(nullable = false, length = 200)
+    @Size(max = 100)
+    @Column(nullable = false, length = 100)
     private String title;
 
     @NotNull
@@ -39,7 +39,7 @@ public class Note {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
-    protected Note() {
+    public Note() {
     }
 
     public Note(String title, String content) {
