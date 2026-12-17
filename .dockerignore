@@ -1,0 +1,6 @@
+d.git
+.gradle
+.idea
+build
+.env
+compose.yaml
